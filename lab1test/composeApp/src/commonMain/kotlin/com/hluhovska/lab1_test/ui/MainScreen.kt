@@ -7,10 +7,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material.icons.filled.List
+import com.hluhovska.lab1_test.TimeZoneHelperImpl
 
 @Composable
 fun MainScreen() {
     var selectedTab by remember { mutableStateOf(0) }
+    val timeZoneHelper = remember { TimeZoneHelperImpl() }
+    val selectedZones = remember { mutableStateListOf<String>() }
 
     Scaffold(
         bottomBar = {
@@ -31,8 +34,20 @@ fun MainScreen() {
         }
     ) { paddingValues ->
         when (selectedTab) {
-            0 -> TimezoneScreen(modifier = Modifier.padding(paddingValues))
-            1 -> MeetingScreen(modifier = Modifier.padding(paddingValues))
+            0 -> TimezoneScreen(
+                modifier = Modifier.padding(paddingValues),
+                timeZoneHelper = timeZoneHelper,
+                selectedZones = selectedZones,
+                onAddZone = { zone ->
+                    if (!selectedZones.contains(zone)) selectedZones.add(zone)
+                },
+                onRemoveZone = { zone -> selectedZones.remove(zone) }
+            )
+            1 -> MeetingScreen(
+                modifier = Modifier.padding(paddingValues),
+                timeZoneHelper = timeZoneHelper,
+                selectedZones = selectedZones
+            )
         }
     }
 }
