@@ -57,7 +57,7 @@ fun DialogScreen() {
         AlertDialog(
             onDismissRequest = { showDialog = false },
             title = { Text("Повідомлення") },
-            text = { Text("ХЕЛОУУУУ.") },
+            text = { Text("БАРСЕЛОНА ГРАН ПРІ ЧЕКАЄ!!!!!!! ГАЗ") },
             confirmButton = {
                 TextButton(onClick = { showDialog = false }) { Text("ОК") }
             }

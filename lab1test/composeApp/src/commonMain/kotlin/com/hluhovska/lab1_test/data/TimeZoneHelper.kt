@@ -1,4 +1,4 @@
-package com.hluhovska.lab1_test
+package com.hluhovska.lab1_test.data
 
 interface TimeZoneHelper {
     fun getTimeZoneStrings(): List<String>

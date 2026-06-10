@@ -1,4 +1,4 @@
-package com.hluhovska.lab1_test
+package com.hluhovska.lab1_test.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle
